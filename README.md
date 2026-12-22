@@ -1,113 +1,372 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native TV Remote
 
-# Getting Started
+An open-source React Native TV remote control application for Android and iOS. Control Android TV devices from your smartphone with wireless navigation, volume, and playback controls.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![React Native](https://img.shields.io/badge/React%20Native-0.89.1-blue.svg)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-blue.svg)](https://www.typescriptlang.org/)
 
-## Step 1: Start Metro
+## Table of Contents
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- [Project Description](#project-description)
+- [Key Features](#key-features)
+- [Screenshots](#screenshots)
+- [Supported Platforms](#supported-platforms)
+- [Supported TV Devices](#supported-tv-devices)
+- [How It Works](#how-it-works)
+- [TV Connectivity and Pairing](#tv-connectivity-and-pairing)
+- [Technology Stack](#technology-stack)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Development Environment Setup](#development-environment-setup)
+- [Running on Android](#running-on-android)
+- [Running on iOS](#running-on-ios)
+- [Permissions](#permissions)
+- [Troubleshooting](#troubleshooting)
+- [Frequently Asked Questions](#frequently-asked-questions)
+- [Project Roadmap](#project-roadmap)
+- [How to Contribute](#how-to-contribute)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Project Description
 
-```sh
-# Using npm
-npm start
+React Native TV Remote is a simple, ad-free open-source TV remote app that connects to Android TV devices using the Android TV Remote Protocol v2. The app provides a modern dark theme with iOS-style design and haptic feedback for button presses.
 
-# OR using Yarn
-yarn start
+This React Native Android TV remote control app enables you to control your Android TV from your smartphone via a local Wi-Fi connection. The app supports one-time pairing with certificate persistence, so you don't need to pair again after the initial setup.
+
+## Key Features
+
+- **IP-based Connection**: Connect to Android TV devices using the device's local IP address
+- **One-time Pairing**: Certificate-based pairing with persistent storage - no need to pair again
+- **Remote Control Buttons**: Power, D-Pad (Up/Down/Left/Right), OK, Back, Home
+- **Volume Controls**: Volume up and down buttons
+- **Keyboard Input**: On-screen keyboard for text entry on your TV
+- **Modern UI**: Dark theme with iOS-style design and intuitive layout
+- **Haptic Feedback**: Tactile feedback on button presses
+- **Connection Status**: Real-time connection status indicator
+- **Error Handling**: Clear error messages for troubleshooting
+- **Certificate Management**: Automatic saving and retrieval of pairing certificates
+
+## Screenshots
+
+*Screenshots coming soon*
+
+## Supported Platforms
+
+- **Android**: Android 5.0 (API 21) and higher
+- **iOS**: iOS 13.0 and higher
+
+## Supported TV Devices
+
+This React Native TV remote is compatible with Android TV devices that support the Android TV Remote Protocol v2, including:
+
+- Android TV devices (various manufacturers)
+- MarQ Android TV
+- Other Android TV-compatible devices
+
+**Note**: This app is designed specifically for Android TV. It does not support Samsung Tizen, LG webOS, Roku, Fire TV, or other non-Android TV platforms.
+
+## How It Works
+
+The React Native TV Remote app uses the Android TV Remote Protocol v2 to communicate with your TV:
+
+1. **Discovery**: You enter your TV's local IP address (e.g., 192.168.1.100)
+2. **Pairing**: The app initiates a pairing process on port 6467
+3. **Certificate Exchange**: Your TV displays a 4-digit pairing code, which you enter in the app
+4. **Certificate Storage**: The app saves the pairing certificate locally using AsyncStorage
+5. **Control**: Once paired, the app sends remote control commands on port 6466
+
+The app uses the [react-native-androidtv-remote](https://github.com/vricosti/react-native-androidtv-remote) library for the TV connection implementation.
+
+## TV Connectivity and Pairing
+
+### Pairing Process
+
+1. Ensure your phone and TV are on the same Wi-Fi network
+2. Find your TV's IP address in TV Settings > Network > Network Status
+3. Open the app and tap the gear icon (⚙️) to open settings
+4. Enter your TV's IP address
+5. Tap "Connect"
+6. Your TV will display a 4-digit pairing code
+7. Enter the code in the app
+8. Once paired, the app saves the certificate automatically
+
+### Reconnecting
+
+After the initial pairing, the app automatically reconnects when you open it, as long as:
+- Your phone and TV are on the same network
+- The TV's IP address hasn't changed
+- The TV hasn't been reset or unpaired
+
+### Network Requirements
+
+- Both devices must be on the same local Wi-Fi network
+- Ports 6467 (pairing) and 6466 (control) must be accessible
+- No internet connection required after pairing
+
+## Technology Stack
+
+- **React Native**: 0.89.1
+- **TypeScript**: 6.0.3
+- **react-native-androidtv-remote**: 1.0.1 - Android TV Remote Protocol implementation
+- **react-native-tcp-socket**: 6.2.0 (patched) - TCP socket communication
+- **@react-native-async-storage/async-storage**: 3.2.1 - Certificate and IP persistence
+- **react-native-haptic-feedback**: 3.0.0 - Haptic feedback
+- **react-native-paper**: 5.15.5 - UI components
+- **react-native-vector-icons**: 10.3.0 - Icons
+- **react-native-safe-area-context**: 5.5.2 - Safe area handling
+
+## Prerequisites
+
+### For Android Development
+
+- **Node.js**: >= 22.11.0
+- **Java JDK**: 17 or higher
+- **Android SDK**: Android 13 (API 33) or higher
+- **Android Studio**: Recommended for SDK setup and emulator management
+
+### For iOS Development
+
+- **macOS**: Latest version recommended
+- **Xcode**: 15 or higher
+- **CocoaPods**: For iOS dependency management
+- **Node.js**: >= 22.11.0
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/sanjayachari/react-native-tv-remote.git
+cd react-native-tv-remote
 ```
 
-## Step 2: Build and run your app
+2. Install dependencies:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+npm install
+```
 
-### Android
+3. Apply patches for react-native-tcp-socket:
 
-```sh
-# Using npm
+```bash
+npx patch-package
+```
+
+Note: The patch is automatically applied via the `postinstall` script in package.json.
+
+## Development Environment Setup
+
+### Android Setup
+
+1. Install Android SDK via Android Studio
+2. Set up environment variables:
+
+```bash
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/tools
+export PATH=$PATH:$ANDROID_HOME/tools/bin
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+```
+
+3. Create `android/local.properties` file with your SDK path:
+
+```properties
+sdk.dir=/path/to/your/Android/Sdk
+```
+
+### iOS Setup
+
+1. Install CocoaPods:
+
+```bash
+sudo gem install cocoapods
+```
+
+2. Install iOS dependencies:
+
+```bash
+cd ios
+pod install
+cd ..
+```
+
+## Running on Android
+
+### Debug Build
+
+To run the app in debug mode on an Android device or emulator:
+
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+### Release APK
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
+To build a release APK for distribution:
 
-```sh
-# Using npm
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+The APK will be located at:
+```
+android/app/build/outputs/apk/release/app-release.apk
+```
+
+### Install on Android Device
+
+1. Enable "Install from Unknown Sources" in your phone's settings
+2. Transfer the APK to your phone
+3. Open the APK file to install
+
+### Debug APK (for testing)
+
+```bash
+cd android
+./gradlew assembleDebug
+```
+
+The debug APK will be at:
+```
+android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Running on iOS
+
+### Development Build
+
+To run the app on an iOS simulator or device:
+
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+### Using Xcode
 
-```sh
-npx react-native spm update
+1. Open `ios/AndroidTVRemote.xcworkspace` in Xcode
+2. Select your development team in "Signing & Capabilities"
+3. Connect your iPhone via USB
+4. Select your device as the target
+5. Click Run (Cmd+R)
+
+### Release IPA
+
+1. In Xcode, select "Any iOS Device" as the target
+2. Product > Archive
+3. Follow the prompts to distribute the app
+
+## Permissions
+
+### Android Permissions
+
+The app requires the following permissions (defined in `android/app/src/main/AndroidManifest.xml`):
+
+- `INTERNET`: Required for network communication with the TV
+- `CHANGE_WIFI_MULTICAST_STATE`: Required for network discovery and communication
+
+### iOS Permissions
+
+The app uses local network communication. iOS may prompt for local network access when the app first attempts to connect to your TV.
+
+## Troubleshooting
+
+### Pairing Fails
+
+If pairing fails, try the following:
+
+1. **Check Network**: Ensure your phone and TV are on the same Wi-Fi network
+2. **Verify IP Address**: Confirm the TV's IP address is correct
+3. **Enable Remote Control**: Check that your TV's "Remote Control" or "Android TV Remote" feature is enabled in settings
+4. **Restart Devices**: Restart both your TV and phone
+5. **Check Firewall**: Ensure ports 6467 and 6466 are not blocked by your router's firewall
+6. **TV Firewall**: Some TVs have firewall settings that may block incoming connections
+
+### Common Error Messages
+
+- **"Connection failed"**: TV is unreachable (wrong IP, different network, or TV is off)
+- **"Pairing failed"**: Wrong pairing code or TV pairing timeout
+- **"Device unpaired"**: TV has been reset or pairing was revoked; pair again
+- **"WiFi IP may have changed"**: Your TV's IP address changed; update it in settings
+
+### Debug Logging
+
+To enable debug logging:
+
+**Android:**
+```bash
+npx react-native log-android
 ```
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
-
-```sh
-npx react-native spm add --deintegrate
+**iOS:**
+```bash
+npx react-native log-ios
 ```
 
-#### Using CocoaPods instead
+### Clearing Saved Pairing Data
 
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
+If you need to clear saved pairing data:
 
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
+**Android:**
+```bash
+adb shell pm clear com.androidtvremote
 ```
 
-To switch an existing app from Swift Package Manager to CocoaPods, run:
+**iOS:**
+Delete and reinstall the app
 
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
+## Frequently Asked Questions
 
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Does this app work with Samsung/LG/Roku/Fire TV?
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+No, this app is designed specifically for Android TV devices. It uses the Android TV Remote Protocol v2, which is not compatible with other TV platforms.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Do I need an internet connection?
 
-## Step 3: Modify your app
+No, the app only requires a local Wi-Fi connection between your phone and TV. No internet connection is needed after pairing.
 
-Now that you have successfully run the app, let's make changes!
+### Can I control multiple TVs?
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Currently, the app stores one TV IP address and certificate. To control multiple TVs, you would need to clear the saved data and pair with a different TV.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Is my data secure?
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+The app uses certificate-based authentication for pairing. Your pairing certificate is stored locally on your device using AsyncStorage. No data is sent to external servers.
 
-## Congratulations! :tada:
+### Why does the app need WiFi multicast permission?
 
-You've successfully run and modified your React Native App. :partying_face:
+The CHANGE_WIFI_MULTICAST_STATE permission is required for proper network communication with the TV over the local network.
 
-### Now what?
+## Project Roadmap
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Future enhancements planned for this React Native TV remote:
 
-# Troubleshooting
+- [ ] TV discovery via mDNS/Bonjour
+- [ ] Support for multiple TV profiles
+- [ ] Touchpad/gesture support
+- [ ] Voice search integration
+- [ ] Channel list and favorites
+- [ ] Input source switching
+- [ ] Media playback controls (play/pause, seek)
+- [ ] Improved error messages and troubleshooting guide
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## How to Contribute
 
-# Learn More
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to contribute to this React Native TV remote project.
 
-To learn more about React Native, take a look at the following resources:
+## License
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgements
+
+- Built with [React Native](https://reactnative.dev/)
+- Uses [react-native-androidtv-remote](https://github.com/vricosti/react-native-androidtv-remote) by [vricosti](https://github.com/vricosti)
+- Originally based on [Android TV Remote](https://github.com/louis49/androidtv-remote) by [louis49](https://github.com/louis49)
+
+---
+
+**GitHub Repository**: [https://github.com/sanjayachari/react-native-tv-remote](https://github.com/sanjayachari/react-native-tv-remote)
