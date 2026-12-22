@@ -8,3 +8,9 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# React Native Vector Icons
+-keep class com.facebook.react.views.vector.** { *; }
+-keep class com.facebook.react.views.viewhelper.** { *; }
+-keep class com.facebook.react.views.image.** { *; }
+-dontwarn com.facebook.react.**

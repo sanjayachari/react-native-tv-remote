@@ -8,13 +8,30 @@
     "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "postinstall": "patch-package"
   },
   "dependencies": {
+    "@react-native-async-storage/async-storage": "^3.2.1",
+    "@react-native/new-app-screen": "0.89.1",
+    "base64-js": "^1.5.1",
+    "buffer": "^6.0.3",
+    "core-js": "^3.52.0",
+    "events": "^3.3.0",
+    "node-forge": "^1.4.5",
+    "patch-package": "^8.0.1",
+    "process": "^0.11.10",
     "react": "19.3.0",
     "react-native": "0.89.1",
-    "@react-native/new-app-screen": "0.89.1",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-androidtv-remote": "^1.0.1",
+    "react-native-haptic-feedback": "^3.0.0",
+    "react-native-modpow": "^1.1.0",
+    "react-native-paper": "^5.15.5",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-tcp-socket": "^6.2.0",
+    "react-native-vector-icons": "^10.3.0",
+    "stream-browserify": "^3.0.0",
+    "util": "^0.12.5"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

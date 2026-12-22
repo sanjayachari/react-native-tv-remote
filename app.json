@@ -1,4 +1,7 @@
 {
   "name": "AndroidTVRemote",
-  "displayName": "AndroidTVRemote"
+  "displayName": "TV Remote",
+  "android": {
+    "usesCleartextTraffic": true
+  }
 }
